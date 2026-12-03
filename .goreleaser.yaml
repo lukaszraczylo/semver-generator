@@ -82,11 +82,10 @@ homebrew_casks:
     license: MIT
     hooks:
       post:
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr",
-                           args: ["-dr", "com.apple.quarantine", "#{staged_path}/semver-generator"]
-          end
+        # Homebrew deprecated the Ruby postflight stanza; casks only install on
+        # macOS, so the old OS.mac? guard is no longer needed.
+        install_steps: |
+          run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/semver-generator"]
 
 signs:
   - cmd: cosign
