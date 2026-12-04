@@ -3,7 +3,7 @@ module github.com/lukaszraczylo/semver-generator
 go 1.26.0
 
 require (
-	github.com/go-git/go-git/v5 v5.19.3
+	github.com/go-git/go-git/v5 v5.19.4
 	github.com/lithammer/fuzzysearch v1.1.8
 	github.com/lukaszraczylo/graphql-monitoring-proxy v1.0.10
 	github.com/lukaszraczylo/oss-telemetry v0.2.5
@@ -32,7 +32,7 @@ require (
 	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
-	github.com/pjbgf/sha1cd v0.7.0 // indirect
+	github.com/pjbgf/sha1cd v0.8.0 // indirect
 	github.com/rs/zerolog v1.35.1 // indirect
 	github.com/sagikazarmark/locafero v0.12.0 // indirect
 	github.com/sergi/go-diff v1.4.5 // indirect
