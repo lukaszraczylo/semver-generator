@@ -3,8 +3,8 @@ module github.com/lukaszraczylo/semver-generator
 go 1.26.0
 
 require (
-	github.com/go-git/go-git/v5 v5.19.4
-	github.com/lithammer/fuzzysearch v1.1.9
+	github.com/go-git/go-git/v5 v5.19.5
+	github.com/lithammer/fuzzysearch v1.1.10
 	github.com/lukaszraczylo/graphql-monitoring-proxy v1.0.10
 	github.com/lukaszraczylo/oss-telemetry v0.2.5
 	github.com/lukaszraczylo/pandati v0.0.29
