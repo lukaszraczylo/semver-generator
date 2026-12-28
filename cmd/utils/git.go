@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"net/url"
 	"os"
-	"sort"
 	"time"
 
 	git "github.com/go-git/go-git/v5"
@@ -19,6 +18,7 @@ type CommitDetails struct {
 	Hash      string
 	Author    string
 	Message   string
+	Parents   []string
 }
 
 // TagDetails represents a git tag
@@ -119,19 +119,22 @@ func ListCommits(repo *GitRepository) ([]CommitDetails, error) {
 
 	var tmpResults []CommitDetails
 	if err := commitsList.ForEach(func(c *object.Commit) error {
+		parents := make([]string, 0, len(c.ParentHashes))
+		for _, p := range c.ParentHashes {
+			parents = append(parents, p.String())
+		}
 		tmpResults = append(tmpResults, CommitDetails{
 			Hash:      c.Hash.String(),
 			Author:    c.Author.String(),
 			Message:   c.Message,
-			Timestamp: c.Author.When,
-		})
-		sort.Slice(tmpResults, func(i, j int) bool {
-			return tmpResults[i].Timestamp.Unix() < tmpResults[j].Timestamp.Unix()
+			Timestamp: c.Committer.When,
+			Parents:   parents,
 		})
 		return nil
 	}); err != nil {
 		return []CommitDetails{}, err
 	}
+	tmpResults = parentsFirst(tmpResults)
 
 	Debug("Listing commits", map[string]interface{}{"commits": tmpResults})
 

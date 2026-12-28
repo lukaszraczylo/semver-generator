@@ -23,7 +23,7 @@ func CalculateSemver(
 	}
 
 	semver := initialSemver
-	startIndex := 0
+	pending := commits
 
 	// If respecting existing tags, find the latest tagged commit and start from there
 	if respectExisting && len(tags) > 0 {
@@ -49,11 +49,11 @@ func CalculateSemver(
 				"commit": strings.TrimSuffix(commits[latestTagIndex].Message, "\n"),
 			})
 			semver = ParseExistingSemver(latestTagName, semver, tagPrefixes)
-			startIndex = latestTagIndex + 1
+			pending = pendingSince(commits, latestTagIndex)
 		}
 	}
 
-	for _, commit := range commits[startIndex:] {
+	for _, commit := range pending {
 		// In non-strict mode, increment patch by default
 		if !strictMode {
 			semver.Patch++
